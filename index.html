@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="OP FREFIRE" />
+  <title>OP FREFIRE</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f2f2f7;
+      color: #1c1c1e;
+    }
+    h1 { font-size: 22px; margin: 8px 0 14px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab {
+      border: none;
+      background: #e5e5ea;
+      padding: 8px 14px;
+      border-radius: 18px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .tab.active { background: #007aff; color: #fff; }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .meta { font-size: 12px; color: #8e8e93; margin-bottom: 6px; }
+    img { width: 100%; border-radius: 12px; margin-top: 6px; }
+    audio { width: 100%; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <h1>OP FREFIRE</h1>
+
+  <div class="tabs">
+    <button class="tab active" onclick="filterMsg('all', this)">ទាំងអស់</button>
+    <button class="tab" onclick="filterMsg('text', this)">អក្សរ</button>
+    <button class="tab" onclick="filterMsg('audio', this)">សំឡេង</button>
+    <button class="tab" onclick="filterMsg('image', this)">រូបភាព</button>
+  </div>
+
+  <div id="list"></div>
+
+  <script>
+    // ទិន្នន័យសាកល្បង (ចាំភ្ជាប់ Bot មកដាក់ត្រង់នេះតាមក្រោយ)
+    const messages = [
+      { sender: "អតិថិជន A", type: "text", text: "សួស្តីបង! តើទំនិញនេះតម្លៃប៉ុន្មានដែរ?", time: "09:10" },
+      { sender: "អតិថិជន B", type: "audio", url: "https://www.w3schools.com/html/horse.mp3", time: "09:15" },
+      { sender: "អតិថិជន C", type: "image", url: "https://picsum.photos/500/300", time: "09:20" }
+    ];
+
+    function filterMsg(type, btn) {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render(type);
+    }
+
+    function render(type = 'all') {
+      const rows = type === 'all' ? messages : messages.filter(m => m.type === type);
+      document.getElementById('list').innerHTML = rows.map(m => `
+        <div class="card">
+          <div class="meta">${m.sender} • ${m.time}</div>
+          ${m.type === 'text' ? `<div>${m.text}</div>` : ''}
+          ${m.type === 'audio' ? `<audio controls playsinline src="${m.url}"></audio>` : ''}
+          ${m.type === 'image' ? `<img src="${m.url}" alt="រូបភាព" />` : ''}
+        </div>
+      `).join('');
+    }
+    render();
+  </script>
+</body>
+</html>
